@@ -298,3 +298,9 @@ The design system's last update added eight small touches. They all follow one i
 - **Counting numbers**: bars grow on first show and glide on month or currency change; the total rolls. Everything is switched off under `prefers-reduced-motion`.
 - **Month-end receipt**: the first time the app opens in a new month, the month that just closed is printed once. "First time" is remembered in the browser (`parsimony.lastMonthOpened`); a browser with no record only records the current month, so nobody gets a receipt on their very first visit. It can be opened again from any past month's chart card. Currencies are never converted: one line each. "Save image" draws the receipt on a canvas, so no screenshot library is needed. It needed one new field from the server, `active_days` (days with spending), because the entry list is capped at 100 and would undercount a busy month.
 - IBM Plex Mono is used only on the receipt, and loaded only when it is shown.
+
+## Rate limiter forgets idle clients
+
+The in-memory limiter kept a key for every IP it had ever seen. Each limiter now sweeps at most once per window, on an incoming request, and drops IPs whose newest hit has expired. A lock guards the dictionary because FastAPI runs sync dependencies in a thread pool. There is still no hard cap on keys; one backend process at this scale does not need one, or Redis.
+
+With a limit of 0, a rejected request leaves an IP with no hits. The sweep removes such empty entries; reading their newest hit would raise `IndexError` and turn the 429 into a 500.

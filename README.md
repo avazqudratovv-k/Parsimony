@@ -7,6 +7,13 @@
 
 **Live:** https://parsimony.duckdns.org (use "Try it as a guest": sample data, no sign-up, wiped after 7 days)
 
+> **한국어 요약**  
+> Parsimony는 텍스트 한 줄, 음성, 영수증 사진을 수정할 수 있는 지출 기록으로 바꿔 주는 AI 가계부입니다. 영어, 한국어, 우즈베크어를 지원하며 앱처럼 설치할 수 있는 PWA입니다.  
+> 세 가지 입력을 모두 하나의 텍스트-JSON 파서로 처리하고, AI의 신뢰도가 낮은 항목은 따로 모아 바로 수정할 수 있게 했습니다.  
+> 직접 라벨링한 테스트 100건에서 Gemini API는 85건, LoRA로 미세 조정한 Qwen2.5-1.5B는 73건을 모든 항목까지 정확히 맞혔고, 이 결과를 바탕으로 운영 모델은 Gemini를 선택했습니다.  
+> 기술 스택: React 18, TypeScript, Vite, MUI, FastAPI, PostgreSQL 16, Google Gemini, Docker Compose, Nginx  
+> 배포 주소: https://parsimony.duckdns.org
+
 | English | Korean |
 |---|---|
 | ![Dashboard in English](docs/screenshots/dashboard-en.jpg) | ![Dashboard in Korean](docs/screenshots/dashboard-ko.jpg) |

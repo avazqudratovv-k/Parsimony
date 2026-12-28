@@ -11,7 +11,7 @@ class RateLimiter:
     """Sliding-window limit per client IP, kept in memory.
 
     Good enough for one backend process. Behind Nginx the real client IP arrives in
-    X-Forwarded-For; we wire that up when we deploy (Day 10).
+    X-Forwarded-For; the deployment nginx sets that header.
     """
 
     def __init__(self, max_calls: int, window_seconds: int) -> None:

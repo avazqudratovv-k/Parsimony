@@ -28,7 +28,7 @@
 ## Architecture
 
 ```
-React 18 + Vite + TypeScript (TanStack Router/Query, MUI, Recharts)
+React 18 + Vite + TypeScript (TanStack Router/Query, MUI)
         |
      FastAPI  ->  routers (HTTP only) -> services (logic) -> models (SQLAlchemy 2) -> Postgres 16
         |
@@ -69,4 +69,4 @@ Tests: `docker compose exec backend pytest -q`. Never commit `.env`. Use made-up
 
 ## Repository
 
-`backend/` FastAPI API · `frontend/` React app · `ml/` test set, data generators, training notebook, scorer, results · `docs/` design notes, decisions log, honest limitations, deploy guide · `nginx/`, `deploy/` production setup
+`backend/` FastAPI API · `frontend/` React app · `ml/` test set, data generators, training notebook, scorer, results · `docs/` design notes, decisions log, honest limitations, deploy guide · `deploy/` production setup

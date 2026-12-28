@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     # Multiplies the sign-up/login/demo rate limits. Keep at 1; only browser (e2e) tests raise it.
     rate_limit_scale: int = 1
 
-    # Where uploaded files live (receipt photos, voice clips) from Day 11 on.
+    # Where uploaded files live (receipt photos, voice clips).
     upload_dir: str = "/srv/uploads"
 
     @model_validator(mode="after")

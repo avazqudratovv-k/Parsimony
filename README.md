@@ -1,5 +1,8 @@
 # Parsimony
 
+[![Tests](https://github.com/avazqudratovv-k/Parsimony/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/avazqudratovv-k/Parsimony/actions/workflows/ci.yml)
+[![Browser tests](https://github.com/avazqudratovv-k/Parsimony/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/avazqudratovv-k/Parsimony/actions/workflows/e2e.yml)
+
 **AI expense tracker.** Type a line, say it, or photograph a receipt, and a language model turns it into one structured, editable entry. English, Korean and Uzbek. Installable PWA, light and dark themes, built for phones first.
 
 **Live:** https://parsimony.duckdns.org (use "Try it as a guest": sample data, no sign-up, wiped after 7 days)
